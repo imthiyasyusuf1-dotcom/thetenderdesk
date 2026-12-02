@@ -51,8 +51,8 @@ const Founder = () => (
   <section className="wrap sec" aria-labelledby="who-h">
     <div className="founder">
       <h2 id="who-h">Who you deal with</h2>
-      <p>Founded and run by Yusuf Imthiyas. You talk to the person doing the work, on WhatsApp, in plain words. No call centre, no account managers, no jargon.</p>
-      <a className="textlink" href={`${B}about/`}><u>About us</u> <span aria-hidden="true">→</span></a>
+      <p>Founded and run by Yusuf Imthiyas. You talk to the person doing the work, on WhatsApp, in plain words. No call centre and no account managers.</p>
+      <a className="textlink" href={`${B}about/`}><u>About us</u> <span aria-hidden="true" className="ar">→</span></a>
     </div>
   </section>
 )
@@ -87,23 +87,29 @@ function Home() {
   return (
     <>
       <section className="hero homehero wrap" id="top">
-        <p className="eyebrow">Websites, Google, design and AI for growing businesses</p>
+        <p className="eyebrow">Google ads, websites and design for local businesses</p>
         <h1>More calls from local customers.</h1>
-        <p className="lede">Google ads, a proper website and a Google listing that works. Clear prices, no contract.</p>
+        <p className="lede">Google ads, a website that works on a phone, and a Google listing that shows up. Agreed price up front, no contract.</p>
         <WaBtn big />
         <a className="herolink" href="#services">See what we do</a>
+        <div className="chat" aria-hidden="true">
+          <p className="chatk">WhatsApp</p>
+          <p className="bub me">Hi, I'd like more calls for my business.</p>
+          <p className="bub them">Hi, Yusuf here. What do you do, and which area do you cover?</p>
+          <p className="chatt">Replies the same working day</p>
+        </div>
       </section>
 
       <section className="wrap sec" id="services" aria-labelledby="svc-h">
         <h2 id="svc-h">What we do</h2>
-        <p className="secsub">Pick what you need. Clear prices, no contract.</p>
+        <p className="secsub">Pick what you need.</p>
         <ul className="boxes">
           {three.map(x => (
             <li key={x.slug} className="box">
               <h3>{x.title}</h3>
               <p>{x.text}</p>
               <p className="boxlinks">
-                <a className="textlink" href={`${B}${x.slug}/`}><u>Find out more</u> <span aria-hidden="true">→</span></a>
+                <a className="textlink" href={`${B}${x.slug}/`}><u>Find out more</u> <span aria-hidden="true" className="ar">→</span></a>
               </p>
             </li>
           ))}
@@ -121,7 +127,7 @@ function Home() {
       <section className="wrap sec" id="how" aria-labelledby="how-h">
         <h2 id="how-h">How it works</h2>
         <ol className="steps">
-          {steps.map(([t, d], i) => <li key={t}><span className="stepn">{i + 1}</span><div><h3>{t}</h3><p>{d}</p></div></li>)}
+          {steps.map(([t, d], i) => <li key={t}><span className="stepn">0{i + 1}</span><div><h3>{t}</h3><p>{d}</p></div></li>)}
         </ol>
       </section>
 
@@ -226,7 +232,7 @@ function ServicePage({ s }: { s: Service }) {
 
       <section className="wrap sec" aria-labelledby="how-h">
         <h2 id="how-h">How it works</h2>
-        <ol className="steps">{s.steps.map(([t, d], i) => <li key={t}><span className="stepn">{i + 1}</span><div><h3>{t}</h3><p>{d}</p></div></li>)}</ol>
+        <ol className="steps">{s.steps.map(([t, d], i) => <li key={t}><span className="stepn">0{i + 1}</span><div><h3>{t}</h3><p>{d}</p></div></li>)}</ol>
       </section>
 
       {(s.extra || s.extraIntro) && (
@@ -246,7 +252,7 @@ function ServicePage({ s }: { s: Service }) {
 
       <section className="wrap sec" aria-labelledby="more-h">
         <h2 id="more-h">Other things we do</h2>
-        <ul className="morelist">{others.map(o => <li key={o.slug}><a href={`${B}${o.slug}/`}><span>{o.name}</span><span aria-hidden="true">→</span></a></li>)}</ul>
+        <ul className="morelist">{others.map(o => <li key={o.slug}><a href={`${B}${o.slug}/`}><span>{o.name}</span><span aria-hidden="true" className="ar">→</span></a></li>)}</ul>
       </section>
 
       <Contact title={s.cta.title} text={s.cta.text} msg={s.cta.msg} />
@@ -293,7 +299,7 @@ function Partners() {
       </section>
       <section className="wrap sec" aria-labelledby="h-h">
         <h2 id="h-h">How it works</h2>
-        <ol className="steps">{steps.map(([t, d], i) => <li key={t}><span className="stepn">{i + 1}</span><div><h3>{t}</h3><p>{d}</p></div></li>)}</ol>
+        <ol className="steps">{steps.map(([t, d], i) => <li key={t}><span className="stepn">0{i + 1}</span><div><h3>{t}</h3><p>{d}</p></div></li>)}</ol>
       </section>
       <Contact title="Let's work together." text="Tell us a little about you. We reply the same working day." msg="Hi, I'd like to become a referral partner." />
     </>
