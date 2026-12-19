@@ -407,6 +407,12 @@ export default function App() {
         </div>
       </div>
 
+      {Date.now() < Date.UTC(2027, 1, 1) && (
+        <a className="offer" href={`mailto:hello@thetenderdesk.co.uk?subject=${encodeURIComponent('New Year offer')}`}>
+          <span className="offerwrap wrap"><b>New Year offer</b> Free Google listing fix (worth £49) with any £25 website. Ends 31 Jan. <u>Claim it</u></span>
+        </a>
+      )}
+
       <main id="main">
         {s ? <ServicePage s={s} /> : r === 'about' ? <About /> : r === 'partners' ? <Partners /> : <Home />}
       </main>
