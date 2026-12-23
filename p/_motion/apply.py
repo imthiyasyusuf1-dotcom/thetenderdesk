@@ -40,6 +40,14 @@ def add_details(s: str) -> str:
 
 
 def apply(path: pathlib.Path) -> str:
+    out = _apply(path)
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    import count
+    count.add(path)
+    return out
+
+
+def _apply(path: pathlib.Path) -> str:
     s = path.read_text(encoding="utf-8")
     if "td-motion" in s:
         s = re.sub(r"motion\.(css|js)\?v=\d+", lambda m: f"motion.{m.group(1)}?v={V}", s)
