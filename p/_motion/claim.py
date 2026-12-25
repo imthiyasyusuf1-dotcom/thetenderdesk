@@ -20,7 +20,7 @@ def mailto(name):
 def blocks(name):
     n, m = html.escape(name), mailto(name)
     top = (f'{MARK}<style>.tdc-top{{display:block;text-align:center;padding:10px 16px;background:#111;color:#fff;'
-           'font:600 14px/1.4 system-ui,sans-serif;text-decoration:none}.tdc-top u{text-underline-offset:3px}'
+           'font:600 14px/1.4 system-ui,sans-serif;text-decoration:none}.tdc-top u{text-underline-offset:3px;white-space:nowrap}'
            '.tdc{max-width:1180px;margin:56px auto 0;padding:0 22px}.tdc>div{background:#fff;color:#141414;border:2px solid #141414;'
            'border-radius:22px;padding:30px 22px;font:16px/1.55 system-ui,sans-serif}.tdc b{display:block;font-size:24px;line-height:1.2;margin-bottom:10px}'
            '.tdc p{margin:0 0 12px}.tdc a{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:999px;'
