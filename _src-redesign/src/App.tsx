@@ -140,6 +140,8 @@ function Home() {
         </ol>
       </section>
 
+      <Guarantee />
+
       <section className="wrap sec" aria-labelledby="faq-h">
         <h2 id="faq-h">Questions</h2>
         <Faq items={homeFaqs} />
@@ -149,6 +151,18 @@ function Home() {
 
       <Contact title="Want more calls?" text="Send us a WhatsApp about your business. We reply the same working day." msg={HELLO} />
     </>
+  )
+}
+
+function Guarantee() {
+  return (
+    <section className="wrap sec" aria-labelledby="bpg-h">
+      <div className="pricebox">
+        <h2 id="bpg-h">Best price guaranteed</h2>
+        <p>Show us a like-for-like quote that is cheaper and we will beat it.</p>
+        <p>Like-for-like means the same work, with the same things included.</p>
+      </div>
+    </section>
   )
 }
 
@@ -253,6 +267,8 @@ function ServicePage({ s }: { s: Service }) {
       )}
 
       {s.slug === 'motion' && <Reels />}
+
+      <Guarantee />
 
       <section className="wrap sec" aria-labelledby="faq-h">
         <h2 id="faq-h">Questions</h2>
