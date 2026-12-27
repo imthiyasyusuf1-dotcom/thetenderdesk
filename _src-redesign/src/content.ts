@@ -334,7 +334,7 @@ export const services: Service[] = [
     stepsTitle: 'How it works',
     steps: [["Send examples", "A few past drawings you are happy to share."], ["We build a sample", "You see it on your own parts."], ["You test it", "Tell us what it gets wrong."], ["Decide", "Carry on or stop. No contract."]],
     faqs: [["Is this proven?", "It is new. That is why it starts as a pilot, with you checking every quote."], ["Who sees my drawings?", "They are used only to build and run your pilot."]],
-    cta: { title: "Try it on one of your drawings.", text: "Message or email us and we reply the same working day.", label: "Ask about the pilot", msg: "Hi, I'd like to ask about the quoting pilot." },
+    cta: { title: "Try it on one of your drawings.", text: "Email us and we reply the same working day.", label: "Ask about the pilot", msg: "Hi, I'd like to ask about the quoting pilot." },
     summary: "New pilot: draft quotes from your customers' drawings.",
   },
   {
