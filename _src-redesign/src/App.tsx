@@ -118,7 +118,7 @@ function Home() {
               <h3>{x.title}</h3>
               <p>{x.text}</p>
               <p className="boxlinks">
-                <a className="textlink" href={`${B}${x.slug}/`}><u>Find out more</u> <span aria-hidden="true" className="ar">→</span></a>
+                <a className="textlink" href={`${B}${x.slug}/`} aria-label={`Find out more: ${x.title}`}><u>Find out more</u> <span aria-hidden="true" className="ar">→</span></a>
               </p>
             </li>
           ))}
@@ -380,6 +380,7 @@ export default function App() {
   useEffect(() => {
     document.documentElement.classList.toggle('lock', menu)
     if (!menu) return
+    document.querySelector<HTMLButtonElement>('.menu .burger')?.focus()
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { setMenu(false); burgerRef.current?.focus() } }
     const onResize = () => { if (window.innerWidth > 900) setMenu(false) }
     window.addEventListener('keydown', onKey)
@@ -422,12 +423,12 @@ export default function App() {
         </a>
       )}
 
-      <main id="main">
+      <main id="main" tabIndex={-1} inert={menu}>
         {s ? <ServicePage s={s} /> : r === 'about' ? <About /> : r === 'partners' ? <Partners /> : <Home />}
       </main>
 
       {egg.on && <Secret onClose={egg.close} />}
-      <footer className="foot wrap">
+      <footer className="foot wrap" inert={menu}>
         <div className="fcols">
           <div><p className="brand">The Tender Desk</p><p>More calls, a proper website and a Google listing that works, for businesses that want more customers.</p><p>Founded and run by Yusuf Imthiyas.</p></div>
           <div><p className="fh">Services</p>{services.slice(0, 4).map(x => <a key={x.slug} href={`${B}${x.slug}/`}>{x.name}</a>)}<a href={`${B}design/`}>Logos and brand design</a><a href={`${B}#also`}>Everything else</a></div>
