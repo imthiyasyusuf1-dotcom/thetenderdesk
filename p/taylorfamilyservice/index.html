@@ -18,14 +18,14 @@ button,.call{display:block;width:100%;margin-top:20px;padding:16px;border:0;bord
 <label for="reg">Registration</label><input id="reg" required maxlength="8" placeholder="AB12 CDE" autocomplete="off">
 <label for="job">What does it need?</label><select id="job"><option>Service</option><option>Repair</option><option>Something sounds wrong</option><option>Quote for a job</option></select>
 <label for="day">Preferred day</label><input id="day" type="date" required>
-<label for="slot">Drop off</label><select id="slot"><option>Morning (from 8:30am)</option><option>Afternoon</option></select>
+<label for="slot">Drop off</label><select id="slot"><option>Morning</option><option>Afternoon</option></select>
 <label for="name">Your name</label><input id="name" required autocomplete="name">
 <label for="tel">Phone</label><input id="tel" type="tel" required autocomplete="tel">
 <label for="note">Anything else?</label><textarea id="note" rows="3"></textarea>
 <button>Request this booking</button>
 </form>
 <a class="call" href="tel:01252330366">Or call 01252 330366</a></main>
-<footer>Monday to Friday, 8:30am to 4:30pm. Site concept by <a href="https://thetenderdesk.co.uk">The Tender Desk</a>.</footer>
+<footer>Site concept by <a href="https://thetenderdesk.co.uk">The Tender Desk</a>.</footer>
 <script>
 var d=document.getElementById("day");d.min=new Date().toISOString().slice(0,10);
 document.getElementById("f").onsubmit=function(e){e.preventDefault();var v=function(i){return document.getElementById(i).value};
