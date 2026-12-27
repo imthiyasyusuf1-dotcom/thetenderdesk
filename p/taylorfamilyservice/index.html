@@ -1,0 +1,33 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Book in | Taylor Family Service</title>
+<style>
+:root{--ink:#14171a;--paper:#f3f0e9;--red:#b3261e}*{box-sizing:border-box;margin:0}
+body{background:var(--paper);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:var(--ink);color:#fff;padding:28px 22px 56px}header div,main,footer{max-width:560px;margin:auto}
+small{letter-spacing:.14em;text-transform:uppercase;font-size:12px;opacity:.75}
+h1{font-size:clamp(40px,11vw,60px);line-height:1;letter-spacing:-.03em;margin:34px 0 14px;font-weight:800}
+header p{opacity:.8}main{padding:0 16px}
+form{background:#fff;border-radius:18px;margin-top:-30px;padding:22px;box-shadow:0 18px 40px #0000001f}
+label{display:block;font-weight:600;font-size:14px;margin:16px 0 6px}label:first-child{margin-top:0}
+input,select,textarea{width:100%;font:inherit;padding:13px;border:1.5px solid #d9d5cc;border-radius:10px;background:#fff;color:inherit}
+#reg{background:#ffd307;border-color:#14171a;font-weight:800;font-size:28px;text-transform:uppercase;text-align:center;letter-spacing:.08em}
+button,.call{display:block;width:100%;margin-top:20px;padding:16px;border:0;border-radius:12px;background:var(--red);color:#fff;font:700 17px/1 inherit;font-family:inherit;text-align:center;text-decoration:none}
+.call{background:var(--ink)}footer{padding:26px 22px 40px;font-size:13px;opacity:.7}footer a{color:inherit}
+</style></head><body>
+<header><div><small>Taylor Family Service</small><h1>Book your car in.</h1><p>Reg, the job and the day that suits you. Unit 5, Rotunda Industrial Estate.</p></div></header>
+<main><form id="f">
+<label for="reg">Registration</label><input id="reg" required maxlength="8" placeholder="AB12 CDE" autocomplete="off">
+<label for="job">What does it need?</label><select id="job"><option>Service</option><option>Repair</option><option>Something sounds wrong</option><option>Quote for a job</option></select>
+<label for="day">Preferred day</label><input id="day" type="date" required>
+<label for="slot">Drop off</label><select id="slot"><option>Morning (from 8:30am)</option><option>Afternoon</option></select>
+<label for="name">Your name</label><input id="name" required autocomplete="name">
+<label for="tel">Phone</label><input id="tel" type="tel" required autocomplete="tel">
+<label for="note">Anything else?</label><textarea id="note" rows="3"></textarea>
+<button>Request this booking</button>
+</form>
+<a class="call" href="tel:01252330366">Or call 01252 330366</a></main>
+<footer>Monday to Friday, 8:30am to 4:30pm. Site concept by <a href="https://thetenderdesk.co.uk">The Tender Desk</a>.</footer>
+<script>
+var d=document.getElementById("day");d.min=new Date().toISOString().slice(0,10);
+document.getElementById("f").onsubmit=function(e){e.preventDefault();var v=function(i){return document.getElementById(i).value};
+location.href="mailto:stewart@taylorfamilyservice.com?subject="+encodeURIComponent("Booking: "+v("reg").toUpperCase())+"&body="+encodeURIComponent("Reg: "+v("reg").toUpperCase()+"\nJob: "+v("job")+"\nDay: "+v("day")+", "+v("slot")+"\nName: "+v("name")+"\nPhone: "+v("tel")+"\n"+v("note"))};
+</script></body></html>
