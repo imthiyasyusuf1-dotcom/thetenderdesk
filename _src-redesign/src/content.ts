@@ -298,7 +298,7 @@ export const services: Service[] = [
   {
     slug: "enquiry-forms", nav: "Forms", name: "Enquiry and quote forms", eyebrow: "Enquiry and quote forms",
     title: "Let people ask for a price in one minute.",
-    lede: "Not everyone wants to ring. We put a short form on your website that asks the things you need to know to price the job, and it lands in your email.",
+    lede: "Not everyone wants to ring. We put a short form on your website that asks the things you need to know to price the job, and it lands in your email. This is a new service for us.",
     price: { headline: 'Ask us', label: 'Fixed price', note: "A fixed price agreed before we start." },
     visual: 'site',
     listTitle: "What you get",
@@ -312,7 +312,7 @@ export const services: Service[] = [
   {
     slug: "booking", nav: "Booking", name: "Online booking", eyebrow: "Online booking",
     title: "Let customers book while you work.",
-    lede: "People often look for a time in the evening. Online booking lets them pick one from your website, so you are not ringing back and forth.",
+    lede: "People often look for a time in the evening. Online booking lets them pick one from your website, so you are not ringing back and forth. This is a new service for us.",
     price: { headline: 'Ask us', label: 'Fixed price', note: "A fixed price agreed before we start." },
     visual: 'chat',
     listTitle: "What you get",
