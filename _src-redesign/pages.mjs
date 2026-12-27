@@ -19,6 +19,9 @@ const pages = {
   'google-ads': ['Google Ads | The Tender Desk', 'Already have a website? We run your Google ads and pay for them, with every call counted. One weekly price.'],
   ai: ['AI Receptionist | The Tender Desk', 'An AI receptionist trained on your business that answers customers day and night, asks the right questions and books the job.'],
   design: ['Logos, Business Cards and Brand Design | The Tender Desk', 'Logos redrawn sharp, print ready business cards with QR contact codes, team photo editing, social graphics and email signatures. A fixed price per job.'],
+  'enquiry-forms': ['Enquiry and Quote Forms | The Tender Desk', 'A short enquiry or quote form on your website that sends you the details you need to price a job.'],
+  booking: ['Online Booking | The Tender Desk', 'Online booking added to your website, with the times and services you choose.'],
+  'quote-desk': ['Quoting From Drawings (Pilot) | The Tender Desk', 'A new pilot service for engineering firms: draft quotes from customer drawings, checked by you.'],
   care: ['Website Care | The Tender Desk', 'Hosting, updates, backups and small changes handled for you, so your site stays fast and secure.'],
   about: ['About Us | The Tender Desk', 'The Tender Desk helps businesses get more calls, a proper website and a Google listing that works. Founded and run by Yusuf Imthiyas.'],
   partners: ['Referral Partners | The Tender Desk', 'Introduce a business to The Tender Desk and receive a thank you of 10% of what they pay in their first year.'],
@@ -33,6 +36,9 @@ const SVC = [
   ['google-ads', 'Google Ads', 'Google Ads campaigns built and managed, with every enquiry tracked.'],
   ['ai', 'AI receptionist', 'An AI receptionist that answers customers and books jobs day and night.'],
   ['design', 'Logos, cards and brand design', 'Logo redraws, brand files, business cards, QR contact cards, team photo editing, social graphics and email signatures.'],
+  ['enquiry-forms', 'Enquiry and quote forms', 'Website forms that send proper enquiries.'],
+  ['booking', 'Online booking', 'Online booking added to your website.'],
+  ['quote-desk', 'Quoting from drawings', 'New pilot: draft quotes from drawings.'],
   ['care', 'Website care', 'Hosting, updates, backups and small changes every month.'],
 ]
 const catalog = { '@type': 'OfferCatalog', name: 'Services', itemListElement: SVC.map(([slug, name, description]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name, description, url: `${SITE}/${slug}/`, provider: { '@id': SITE + '/#org' } } })) }

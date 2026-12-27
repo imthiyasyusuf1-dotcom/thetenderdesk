@@ -80,6 +80,9 @@ const alsoDo: [string, string, string][] = [
   ['tenders', 'Tender writing', 'Bids for council and public contracts.'],
   ['ai', 'AI receptionist', 'Answers customers and books jobs when you cannot.'],
   ['google-ads', 'Google Ads only', 'Already have a website? We just run the ads.'],
+  ['enquiry-forms', 'Enquiry and quote forms', 'Let people ask for a price from your website.'],
+  ['booking', 'Online booking', 'Customers pick a time on your website.'],
+  ['quote-desk', 'Quoting from drawings', 'New pilot for engineering firms.'],
   ['care', 'Website care', 'Hosting, updates and small changes looked after.'],
 ]
 
