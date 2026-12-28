@@ -18,7 +18,7 @@ TAG = (f'<p style="margin:0;padding:8px 22px 96px;font:12px/1.5 system-ui,sans-s
 # 28 Dec: per-page opens for the follow-up order. Only counts after a real touch/mouse/key (mail scanners don't),
 # never file:// or ?v= checks. No cookies or storage. Read by td_opens.py.
 OPEN = ('<script>(function(){var s=location.pathname.split("/")[2];if(!s||location.protocol==="file:"||/[?&]v=/.test(location.search)||navigator.webdriver)return;'
-        'function hit(k){fetch("https://abacus.jasoncameron.dev/hit/thetenderdesk-mock/"+k+"-"+s.slice(0,60),{keepalive:true}).catch(function(){})}'
+        'function hit(k){fetch("https://abacus.jasoncameron.dev/hit/thetenderdesk-mock/"+k+"-"+s.slice(0,58),{keepalive:true}).catch(function(){})}'
         'var done=0,ev=["touchstart","pointerdown","mousemove","wheel","keydown"];function seen(e){if(done||!e.isTrusted)return;done=1;hit("open")}'
         'ev.forEach(function(n){addEventListener(n,seen,{passive:true})});'
         'addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(\'a[href^="mailto:hello@thetenderdesk"]\');if(a&&e.isTrusted)hit("yes")},true)})()</script><!--td-open-->\\n')
