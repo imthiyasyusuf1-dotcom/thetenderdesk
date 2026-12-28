@@ -15,15 +15,25 @@ TAG = (f'<p style="margin:0;padding:8px 22px 96px;font:12px/1.5 system-ui,sans-s
        f'c.setAttribute("data-cf-beacon",\'{{"token":"{TOKEN}"}}\');document.body.appendChild(c)}}</script><!--td-count-->\n')
 
 
+# 28 Dec: per-page opens for the follow-up order. Only counts after a real touch/mouse/key (mail scanners don't),
+# never file:// or ?v= checks. No cookies or storage. Read by td_opens.py.
+OPEN = ('<script>(function(){var s=location.pathname.split("/")[2];if(!s||location.protocol==="file:"||/[?&]v=/.test(location.search)||navigator.webdriver)return;'
+        'function hit(k){fetch("https://abacus.jasoncameron.dev/hit/thetenderdesk-mock/"+k+"-"+s.slice(0,60),{keepalive:true}).catch(function(){})}'
+        'var done=0,ev=["touchstart","pointerdown","mousemove","wheel","keydown"];function seen(e){if(done||!e.isTrusted)return;done=1;hit("open")}'
+        'ev.forEach(function(n){addEventListener(n,seen,{passive:true})});'
+        'addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(\'a[href^="mailto:hello@thetenderdesk"]\');if(a&&e.isTrusted)hit("yes")},true)})()</script><!--td-open-->\\n')
+
+
 def add(path) -> bool:
     path = pathlib.Path(path).resolve()
     if path.relative_to(ROOT).parts[0] in SKIP or path.name != "index.html":
         return False
     s = path.read_text(encoding="utf-8")
-    if "td-count" in s or "</body>" not in s:
+    new = ("" if "td-count" in s else TAG) + ("" if "td-open" in s else OPEN)
+    if not new or "</body>" not in s:
         return False
     i = s.rfind("</body>")
-    path.write_text(s[:i] + TAG + s[i:], encoding="utf-8")
+    path.write_text(s[:i] + new + s[i:], encoding="utf-8")
     return True
 
 
